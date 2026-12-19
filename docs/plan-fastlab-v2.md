@@ -222,7 +222,7 @@ Le téléphone est stocké **haché** (`phone_hash`), jamais en clair dans ces t
 ## 7. Points ouverts
 
 - Rôle et public de **Faufil** et **NEXUS**.
-- Orthographe officielle : **Scolagest**, **Faufil**, **NEXUS**. Le nom de domaine est déjà acheté en « scolagest » : préciser l’adresse exacte (par exemple `scolagest-togo.com`).
+- Orthographe officielle : **Scolagest**, **Faufil**, **NEXUS**. Domaine acheté : `scolagest-togo.com`.
 - Numéros WhatsApp, Mixx et Flooz à utiliser.
 - Zones et frais de livraison réels.
 - Lien « Admin » dans la barre du haut : le garder visible pour tous, comme dans le design, ou l'afficher seulement quand l'admin est connecté (même apparence, aucun changement de style).
