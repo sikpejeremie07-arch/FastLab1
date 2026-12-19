@@ -13,11 +13,11 @@ Maquettes écran par écran (design Bento Lab clair) : canevas « Fast Lab — 1
 | # | Sujet | Plan Google Studio | Correction v2 | Pourquoi |
 |---|---|---|---|---|
 | 1 | Hébergement / base | Cloud SQL + Firebase Auth + serveur Express | **Supabase** (PostgreSQL + Auth Google + Stockage + fonctions), front sur Vercel ou Netlify | Cloud SQL n'a pas d'offre gratuite permanente ; 3 services à gérer seul. Supabase a une offre gratuite et garde PostgreSQL : le modèle de données et Drizzle restent valables. |
-| 2 | Liens partagés | `?universe=shop&item=slug` | Adresses propres `/boutique/power-bank-calus-p368`, `/apps/scholagest`, `/pdf/…`, `/videos/…` avec **balises d'aperçu (Open Graph) générées côté serveur** pour chaque fiche. Les anciens liens `?universe=` redirigent. | Sinon WhatsApp, Facebook et TikTok affichent la même image et le même titre pour tous les articles. |
+| 2 | Liens partagés | `?universe=shop&item=slug` | Adresses propres `/boutique/power-bank-calus-p368`, `/apps/scolagest`, `/pdf/…`, `/videos/…` avec **balises d'aperçu (Open Graph) générées côté serveur** pour chaque fiche. Les anciens liens `?universe=` redirigent. | Sinon WhatsApp, Facebook et TikTok affichent la même image et le même titre pour tous les articles. |
 | 3 | Suivi client | Code **ou** téléphone | Code **ET** téléphone obligatoires, numéro masqué à l'affichage | N'importe qui pouvait voir la commande, l'adresse et les PDF d'un autre client. |
 | 4 | PDF payants | `external_url` dans la table publique | Fichiers dans un **stockage privé** ; lien temporaire (24 h, 3 téléchargements) créé seulement après validation du paiement | Une erreur dans l'API publique rendait tous les PDF gratuits. |
 | 5 | Visuels produits | « Visuels générés en haute fidélité » | **Vraies photos** pour les articles vendus ; images générées seulement pour le décor | Une image IA d'un vrai produit trompe le client et crée des litiges. |
-| 6 | Données de démo | Fofil, Nessus, numéros WhatsApp/Mixx/Flooz « réalistes » | Emplacements vides et fiches **non publiées** par défaut. La caisse refuse de s'ouvrir tant que les numéros de paiement ne sont pas remplis. | Éviter un faux numéro de paiement en ligne. |
+| 6 | Données de démo | Faufil, NEXUS, numéros WhatsApp/Mixx/Flooz « réalistes » | Emplacements vides et fiches **non publiées** par défaut. La caisse refuse de s'ouvrir tant que les numéros de paiement ne sont pas remplis. | Éviter un faux numéro de paiement en ligne. |
 | 7 | Source des ventes | Lien avec `utm_source`, jamais enregistré | Colonne `source` sur chaque réservation | Savoir si WhatsApp, TikTok ou Facebook vend le plus. |
 | 8 | Notes clients | Absentes | **Étoiles 1 à 5 + avis + badge « achat vérifié » + modération + statistiques** (section 5) | Demande de Gérard : savoir ce que les gens aiment pour décider des commandes. |
 | 9 | Vote « Je le veux » | Absent | Sondage sur les articles candidats avant de commander sur Alibaba | Mesurer la demande avant d'acheter le stock. |
@@ -27,7 +27,7 @@ Maquettes écran par écran (design Bento Lab clair) : canevas « Fast Lab — 1
 
 ## 1. Vue d'ensemble
 
-*Inchangée par rapport au plan Google Studio.* Fast Lab réunit une boutique d'importation Chine, une vitrine de logiciels (Scholagest, Caisse Mobile Money, Fofil, Nessus), une librairie PDF et un studio vidéo YouTube, avec réservations suivies, liens partageables et tableau de bord administrateur.
+*Inchangée par rapport au plan Google Studio.* Fast Lab réunit une boutique d'importation Chine, une vitrine de logiciels (Scolagest, Caisse Mobile Money, Faufil, NEXUS), une librairie PDF et un studio vidéo YouTube, avec réservations suivies, liens partageables et tableau de bord administrateur.
 
 Une précision : la phrase « Chariow à 15 % de commission » n'a pas pu être vérifiée. À confirmer avant de s'en servir comme argument.
 
@@ -221,8 +221,8 @@ Le téléphone est stocké **haché** (`phone_hash`), jamais en clair dans ces t
 
 ## 7. Points ouverts
 
-- Rôle et public de **Fofil** et **Nessus**.
-- Adresse définitive de Scholagest : `scholagest.togo` ou `scholagest-togo.com`.
+- Rôle et public de **Faufil** et **NEXUS**.
+- Orthographe officielle : **Scolagest**, **Faufil**, **NEXUS**. Le nom de domaine est déjà acheté en « scolagest » : préciser l’adresse exacte (par exemple `scolagest-togo.com`).
 - Numéros WhatsApp, Mixx et Flooz à utiliser.
 - Zones et frais de livraison réels.
 - Lien « Admin » dans la barre du haut : le garder visible pour tous, comme dans le design, ou l'afficher seulement quand l'admin est connecté (même apparence, aucun changement de style).
