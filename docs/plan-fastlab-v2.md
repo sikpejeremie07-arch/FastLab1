@@ -154,6 +154,57 @@ Le téléphone est stocké **haché** (`phone_hash`), jamais en clair dans ces t
 
 ---
 
+## 5bis. Ventes flash, sur commande et apports Gérard Tech / ChatGPT (validé le 19/12/2026)
+
+### 5bis.1 Ventes flash
+- **Côté Admin** : choisir l'article, la réduction (10 à 50 %), la durée (**8 h, 12 h, 24 h, 72 h** ou autre), la quantité vendue au prix flash, un début immédiat ou programmé.
+- **Marge affichée avant le lancement** : le prix d'achat est enregistré sur chaque article. L'Admin voit la marge restante, et une alerte rouge si le prix flash passe sous le coût.
+- **Côté visiteur** :
+  - une pastille « Ventes flash (n) » dans la boutique, à côté de « Tous les articles » ;
+  - une minuterie **par article** ;
+  - une barre « x / y vendus au prix flash » ;
+  - un badge « −30 % » ;
+  - les étoiles, pour noter même sans acheter.
+- **Fin automatique** : le prix flash ne vaut qu'entre `starts_at` et `ends_at`, et il est **recalculé par le serveur** à chaque commande. Il n'y a rien à retirer à la main ; une tâche planifiée passe seulement le statut à `terminée` pour les statistiques.
+- **Une commande passée avant la fin** garde le prix flash : le stock est réservé 48 h.
+- **Honnêteté** : le prix barré est le prix pratiqué ces 30 derniers jours, et la minuterie ne repart jamais à zéro. Un même article ne peut pas revenir en flash avant 7 jours.
+- **Table** `flash_sales` : `product_id`, `flash_price`, `starts_at`, `ends_at`, `qty_limit`, `qty_sold`, `status`, `created_by`.
+- **Statistiques de chaque vente flash** : vues, notes reçues, ventes pendant la vente comparées aux ventes d'avant, marge totale.
+
+### 5bis.2 Sur commande (précommande)
+- C'est un article pas encore en stock. Le client **réserve avec un acompte** (30 % par défaut, réglable de 0 à 50 %), avec un délai affiché (par exemple 15–25 jours).
+- L'Admin voit les réservations par article et un **seuil** (par exemple 10). Le bouton « Commander chez le fournisseur » déclenche un SMS ou un message WhatsApp à chaque client.
+- Les clients sont remboursés si la commande n'est pas passée avant la date limite.
+- Le « sur commande » est différent de l'**achat groupé**, qui reste disponible : là, le prix baisse par paliers.
+- **Champ** `products.availability` : `en_stock` | `sur_commande` | `arrivage_groupe`.
+
+### 5bis.3 Repris de Gérard Tech (adapté, pas copié)
+- Un bandeau en haut : livraison express à Lomé en 1 h à 3 h, et paiement à la livraison.
+- Le stock visible sur chaque carte (« En stock · 7 »), le nombre de photos et un bouton Partager.
+- Des pastilles de filtre avec compteurs, défilant à l'horizontale sur mobile, plus « En stock uniquement » et « Réinitialiser ».
+- Les badges « Top vente » et la marque (CALUS, HEPU…), avec un filtre par marque.
+- Sur la fiche : zoom en plein écran, variantes (couleur), « Vous aimerez aussi », et un encadré livraison qui liste les quartiers (Adidogomé, Agoè, Bè, Tokoin…), les frais dès 1 000 F et le retrait gratuit.
+- Le bouton **Commander** sur chaque carte, avec un message WhatsApp pré-rempli. Il passe aussi par la réservation enregistrée, pour garder le code FL et les statistiques.
+- Les horaires de livraison et le contact dans le pied de page, et le lien vendeur discret.
+
+**Corrigé par rapport à Gérard Tech :**
+- **Mon espace** se connecte par numéro **+ code SMS à 6 chiffres** (valable 10 min, 5 essais). Un numéro seul ne suffit pas.
+- Le **suivi** se fait par code non devinable + téléphone. Un « ORD-178… » seul ne suffit pas.
+- Aucune fiche publiée sans vraie photo.
+- Des descriptions courtes, au lieu du texte brut de l'emballage.
+- Des étoiles et des avis, que Gérard Tech n'a pas du tout.
+
+### 5bis.4 Repris de ChatGPT
+- Des statuts séparés pour la **commande**, le **paiement** et la **livraison**.
+- Le prix toujours recalculé par le serveur.
+- Un **journal des actions** Admin qu'on ne peut pas effacer, et une double vérification pour l'Admin.
+- Une recherche globale (produits, applis, PDF, vidéos).
+- La commande en étapes avec barre de progression.
+- Des sections d'accueil réglables depuis l'Admin.
+- **Pour la phase 2** : l'univers « Services » (sites web, applications, devis) et un espace client complet.
+
+---
+
 ## 6. Étapes de réalisation
 
 1. **Socle** : projet Supabase, tables, règles d'accès, connexion Google admin, stockage images et PDF.
@@ -162,6 +213,7 @@ Le téléphone est stocké **haché** (`phone_hash`), jamais en clair dans ces t
 4. **Suivi & PDF** : suivi code + téléphone, liens de téléchargement temporaires.
 5. **Admin** : gestion du catalogue, réservations et paiements, paramètres.
 6. **Étoiles & statistiques** : notation, modération, onglet Avis & statistiques, votes « Je le veux ».
+6bis. **Ventes flash & sur commande** : table `flash_sales`, minuteries, écran Admin avec marge, réservations avec acompte et seuil, Mon espace avec code SMS.
 7. **Mise en ligne** : pages légales, tests sur téléphone (connexion 3G), contenus réels.
 8. **Plus tard** : PayGate Global, FedaPay ou CinetPay, quand le RCCM et le NIF sont disponibles.
 
