@@ -223,6 +223,7 @@ Le téléphone est stocké **haché** (`phone_hash`), jamais en clair dans ces t
 
 - Rôle et public de **Faufil** et **NEXUS**.
 - Orthographe officielle : **Scolagest**, **Faufil**, **NEXUS**. Domaine acheté : `scolagest-togo.com`.
+- **Scolagest : deux versions** (précisé le 19/12/2026). **Locale** : hébergement et sauvegardes sur un serveur local à l'école. **En ligne** : sauvegarde en ligne, comptes des parents et notifications en temps réel sur leurs enfants. La fiche Fast Lab garde « En ligne & Locale ». État réel au 19/12 : le code est sur GitHub (dépôt privé), tout tourne encore en local ; la version en ligne n'est pas hébergée. Chaque version porte un statut sur la fiche : « Disponible », « Démo sur rendez-vous » ou « Bientôt ». Chiffres d'exemple (élèves, etc.) marqués « Exemple d'écran ». Prix : à décider (voir `docs/prix-maternelle.md` dans le dépôt Scolagest).
 - Numéros WhatsApp, Mixx et Flooz à utiliser.
 - Zones et frais de livraison réels.
 - Lien « Admin » dans la barre du haut : le garder visible pour tous, comme dans le design, ou l'afficher seulement quand l'admin est connecté (même apparence, aucun changement de style).
